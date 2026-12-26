@@ -1,0 +1,19 @@
+# Dependencies
+node_modules/
+
+# Build files
+dist/
+
+# Environment variables
+.env
+.env.*
+
+# Allow example environment file
+!.env.example
+
+# Editor and system files
+.vscode/
+.DS_Store
+Thumbs.db
+# Local database configuration
+backend/config/database.php
