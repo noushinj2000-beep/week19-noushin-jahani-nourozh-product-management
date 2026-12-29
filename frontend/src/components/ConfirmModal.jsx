@@ -1,23 +1,36 @@
+import "./ConfirmModal.css";
 function ConfirmModal({ product, onClose, onConfirm }) {
   return (
-    <div className="modal-overlay">
-      <div className="modal confirm-modal">
+    <div className="confirm-modal-overlay">
+      <div className="confirm-modal">
 
-        <h2>تأیید حذف محصول</h2>
+        <div className="confirm-modal-icon">
+          🗑
+        </div>
+
+        <h2>حذف محصول</h2>
 
         <p>
-          آیا از حذف محصول
-          <strong> {product.name} </strong>
-          اطمینان دارید؟
+          آیا از حذف این محصول مطمئنید؟
         </p>
 
-        <div className="modal-actions">
-          <button onClick={onConfirm}>
-            بله، حذف شود
+        <strong className="confirm-modal-product">
+          {product.name}
+        </strong>
+
+        <div className="confirm-modal-actions">
+          <button
+            onClick={onConfirm}
+            className="confirm-modal-delete"
+          >
+            حذف
           </button>
 
-          <button onClick={onClose}>
-            انصراف
+          <button
+            onClick={onClose}
+            className="confirm-modal-cancel"
+          >
+            لغو
           </button>
         </div>
 

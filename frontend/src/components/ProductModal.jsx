@@ -1,11 +1,11 @@
 import { useState } from "react";
-
+import "./ProductModal.css";
 function ProductModal({ onClose, onSave, initialData = null }) {
   const [formData, setFormData] = useState({
-  name: initialData?.name || "",
-  price: initialData?.price ?? "",
-  stock: initialData?.stock ?? "",
-});
+    name: initialData?.name || "",
+    stock: initialData?.stock ?? "",
+    price: initialData?.price ?? "",
+  });
 
   function handleChange(e) {
     const { name, value } = e.target;
@@ -19,7 +19,11 @@ function ProductModal({ onClose, onSave, initialData = null }) {
   function handleSubmit(e) {
     e.preventDefault();
 
-    if (!formData.name.trim() || formData.price === "" || formData.stock === "") {
+    if (
+      !formData.name.trim() ||
+      formData.price === "" ||
+      formData.stock === ""
+    ) {
       alert("لطفاً تمام فیلدها را تکمیل کنید.");
       return;
     }
@@ -39,48 +43,56 @@ function ProductModal({ onClose, onSave, initialData = null }) {
   }
 
   return (
-    <div className="modal-overlay">
-      <div className="modal">
-        <h2>{initialData ? "ویرایش محصول" : "افزودن محصول جدید"}</h2>
+    <div className="product-modal-overlay">
+      <div className="product-modal">
+        <h2 className="product-modal-title">
+          {initialData ? "ویرایش محصول" : "ایجاد محصول جدید"}
+        </h2>
 
         <form onSubmit={handleSubmit}>
-          <div className="form-group">
-            <label>نام محصول</label>
+          <div className="product-modal-field">
+            <label>نام کالا</label>
             <input
               type="text"
               name="name"
               value={formData.name}
               onChange={handleChange}
-              placeholder="نام محصول"
+              placeholder="نام کالا"
             />
           </div>
 
-          <div className="form-group">
-            <label>قیمت (تومان)</label>
-            <input
-              type="number"
-              name="price"
-              value={formData.price}
-              onChange={handleChange}
-              placeholder="قیمت محصول"
-            />
-          </div>
-
-          <div className="form-group">
-            <label>موجودی</label>
+          <div className="product-modal-field">
+            <label>تعداد موجودی</label>
             <input
               type="number"
               name="stock"
               value={formData.stock}
               onChange={handleChange}
-              placeholder="تعداد موجودی"
+              placeholder="تعداد"
             />
           </div>
 
-          <div className="modal-actions">
-            <button type="submit">ذخیره محصول</button>
+          <div className="product-modal-field">
+            <label>قیمت</label>
+            <input
+              type="number"
+              name="price"
+              value={formData.price}
+              onChange={handleChange}
+              placeholder="قیمت"
+            />
+          </div>
 
-            <button type="button" onClick={onClose}>
+          <div className="product-modal-actions">
+            <button type="submit" className="product-modal-create">
+              {initialData ? "ویرایش" : "ایجاد"}
+            </button>
+
+            <button
+              type="button"
+              onClick={onClose}
+              className="product-modal-cancel"
+            >
               انصراف
             </button>
           </div>

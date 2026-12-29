@@ -3,88 +3,97 @@ import { Link } from "react-router-dom";
 import { registerUser } from "../services/api";
 
 function Register() {
-    const [username, setUsername] = useState("");
-    const [password, setPassword] = useState("");
-    const [confirmPassword, setConfirmPassword] = useState("");
+  const [username, setUsername] = useState("");
+  const [password, setPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
 
-    const [message, setMessage] = useState("");
-    const [error, setError] = useState("");
+  const [message, setMessage] = useState("");
+  const [error, setError] = useState("");
 
-    async function handleSubmit(e) {
-        e.preventDefault();
+  async function handleSubmit(e) {
+    e.preventDefault();
 
-        setMessage("");
-        setError("");
+    setMessage("");
+    setError("");
 
-        if (password !== confirmPassword) {
-            setError("رمز عبور و تکرار آن یکسان نیستند.");
-            return;
-        }
-
-        try {
-            const result = await registerUser({
-                username,
-                password,
-            });
-
-            setMessage(result.message);
-
-            setUsername("");
-            setPassword("");
-            setConfirmPassword("");
-
-        } catch (err) {
-            setError(err.message);
-        }
+    if (password !== confirmPassword) {
+      setError("رمز عبور و تکرار آن یکسان نیستند.");
+      return;
     }
 
-    return (
-        <div className="auth-container">
-            <form className="auth-form" onSubmit={handleSubmit}>
-                <h2>ایجاد حساب کاربری</h2>
+    try {
+      const result = await registerUser({
+        username,
+        password,
+      });
 
-                <div className="form-group">
-                    <label>نام کاربری</label>
-                    <input
-                        type="text"
-                        placeholder="نام کاربری را وارد کنید"
-                        value={username}
-                        onChange={(e) => setUsername(e.target.value)}
-                    />
-                </div>
+      setMessage(result.message);
 
-                <div className="form-group">
-                    <label>رمز عبور</label>
-                    <input
-                        type="password"
-                        placeholder="رمز عبور را وارد کنید"
-                        value={password}
-                        onChange={(e) => setPassword(e.target.value)}
-                    />
-                </div>
+      setUsername("");
+      setPassword("");
+      setConfirmPassword("");
 
-                <div className="form-group">
-                    <label>تکرار رمز عبور</label>
-                    <input
-                        type="password"
-                        placeholder="رمز عبور را تکرار کنید"
-                        value={confirmPassword}
-                        onChange={(e) => setConfirmPassword(e.target.value)}
-                    />
-                </div>
+    } catch (err) {
+      setError(err.message);
+    }
+  }
 
-                <button type="submit">ثبت‌نام</button>
+  return (
+    <main className="page">
 
-                {message && <p>{message}</p>}
-                {error && <p>{error}</p>}
+      <h1 className="page-title">
+        بوت کمپ بوتواستارت
+      </h1>
 
-                <p className="auth-link">
-                    قبلاً ثبت‌نام کرده‌اید؟
-                    <Link to="/login"> وارد شوید</Link>
-                </p>
-            </form>
+      <form className="register-card" onSubmit={handleSubmit}>
+
+        <div className="logo">
+          <img src="/logo.png" alt="لوگو" />
         </div>
-    );
+
+        <h2 className="form-title">
+          فرم ثبت نام
+        </h2>
+
+        <input
+          type="text"
+          placeholder="نام کاربری"
+          value={username}
+          onChange={(e) => setUsername(e.target.value)}
+          required
+        />
+
+        <input
+          type="password"
+          placeholder="رمز عبور"
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+          required
+        />
+
+        <input
+          type="password"
+          placeholder="تکرار رمز عبور"
+          value={confirmPassword}
+          onChange={(e) => setConfirmPassword(e.target.value)}
+          required
+        />
+
+        <button type="submit" className="register-btn">
+          ثبت نام
+        </button>
+
+        {message && <p className="register-message">{message}</p>}
+
+        {error && <p className="register-error">{error}</p>}
+
+        <Link to="/login" className="login-link">
+          حساب کاربری دارید؟
+        </Link>
+
+      </form>
+    </main>
+  );
 }
 
 export default Register;

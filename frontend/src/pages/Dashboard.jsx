@@ -148,40 +148,62 @@ function Dashboard() {
 </header>
 
       <section className="products-section">
-        <h2>لیست محصولات</h2>
 
-        <table>
-          <thead>
-            <tr>
-              <th>شناسه</th>
-              <th>نام محصول</th>
-              <th>موجودی</th>
-              <th>قیمت (تومان)</th>
-              <th>عملیات</th>
-            </tr>
-          </thead>
+  <h2>لیست محصولات</h2>
 
-          <tbody>
-            {productList.map((product) => (
-              <tr key={product.id}>
-                <td>{product.id}</td>
-                <td>{product.name}</td>
-                <td>{product.stock}</td>
-                <td>{Number(product.price).toLocaleString("fa-IR")}</td>
-                <td>
-                  <button onClick={() => setEditingProduct(product)}>
-                    ✏️
-                  </button>
+  <div className="table-wrap">
+    <table className="products-table">
+      <thead>
+        <tr>
+          <th>نام کالا</th>
+          <th>موجودی</th>
+          <th>قیمت</th>
+          <th>شناسه کالا</th>
+          <th></th>
+        </tr>
+      </thead>
 
-                  <button onClick={() => setDeletingProduct(product)}>
-                    🗑️
-                  </button>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </section>
+      <tbody>
+        {productList.map((product) => (
+          <tr key={product.id}>
+            <td>{product.name}</td>
+
+            <td>
+              {Number(product.stock).toLocaleString("fa-IR")}
+            </td>
+
+            <td>
+              {Number(product.price).toLocaleString("fa-IR")} تومان
+            </td>
+
+            <td className="product-id">
+              {product.id}
+            </td>
+
+            <td className="actions">
+              <button
+                className="action-btn edit"
+                title="ویرایش"
+                onClick={() => setEditingProduct(product)}
+              >
+                ✏️
+              </button>
+
+              <button
+                className="action-btn delete"
+                title="حذف"
+                onClick={() => setDeletingProduct(product)}
+              >
+                🗑️
+              </button>
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+</section>
 
       {isModalOpen && (
         <ProductModal

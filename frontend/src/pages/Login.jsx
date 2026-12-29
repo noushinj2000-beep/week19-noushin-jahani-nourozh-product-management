@@ -7,12 +7,10 @@ function Login() {
 
     const [username, setUsername] = useState("");
     const [password, setPassword] = useState("");
-
     const [error, setError] = useState("");
 
     async function handleSubmit(e) {
         e.preventDefault();
-
         setError("");
 
         try {
@@ -21,13 +19,11 @@ function Login() {
                 password,
             });
 
-            // ذخیره اطلاعات کاربر برای استفاده در رابط کاربری
             sessionStorage.setItem(
                 "user",
                 JSON.stringify(result.user)
             );
 
-            // انتقال به داشبورد
             navigate("/dashboard");
 
         } catch (err) {
@@ -36,40 +32,45 @@ function Login() {
     }
 
     return (
-        <div className="auth-container">
-            <form className="auth-form" onSubmit={handleSubmit}>
-                <h2>ورود به حساب کاربری</h2>
+        <main className="page">
+            <h1 className="page-title">بوت کمپ بوتواستارت</h1>
 
-                <div className="form-group">
-                    <label>نام کاربری</label>
-                    <input
-                        type="text"
-                        placeholder="نام کاربری را وارد کنید"
-                        value={username}
-                        onChange={(e) => setUsername(e.target.value)}
-                    />
+            <form className="login-card" onSubmit={handleSubmit}>
+
+                <div className="logo">
+                    <img src="/logo.png" alt="Logo" />
                 </div>
 
-                <div className="form-group">
-                    <label>رمز عبور</label>
-                    <input
-                        type="password"
-                        placeholder="رمز عبور را وارد کنید"
-                        value={password}
-                        onChange={(e) => setPassword(e.target.value)}
-                    />
-                </div>
+                <h2 className="form-title">فرم ورود</h2>
 
-                <button type="submit">ورود</button>
+                <input
+                    type="text"
+                    placeholder="نام کاربری"
+                    value={username}
+                    onChange={(e) => setUsername(e.target.value)}
+                    required
+                />
 
-                {error && <p>{error}</p>}
+                <input
+                    type="password"
+                    placeholder="رمز عبور"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    required
+                />
 
-                <p className="auth-link">
-                    حساب کاربری ندارید؟
-                    <Link to="/register"> ثبت‌نام کنید</Link>
-                </p>
+                <button type="submit" className="login-btn">
+                    ورود
+                </button>
+
+                {error && <p className="login-error">{error}</p>}
+
+                <Link to="/register" className="signup-link">
+                    ایجاد حساب کاربری!
+                </Link>
+
             </form>
-        </div>
+        </main>
     );
 }
 
